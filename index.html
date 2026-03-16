@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Lake KidCamp</title>
+
+  <!-- =====================================================
+       FONTS — Change these Google Font links to swap fonts
+       Current: 'Fredoka One' (display) + 'Nunito' (body)
+  ====================================================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- =====================================================
+       FONT AWESOME — For icons throughout the site
+  ====================================================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* =====================================================
+       CSS CUSTOM PROPERTIES — Edit these to retheme the
+       entire website in one place
+    ====================================================== */
+    :root {
+      --green-dark: #2a7a2a;
+      /* dark forest green */
+      --green-mid: #4caf50;
+      /* medium green */
+      --green-light: #8bc34a;
+      /* light lime green */
+      --blue-sky: #4fc3f7;
+      /* sky blue */
+      --blue-mid: #1976d2;
+      /* medium blue */
+      --blue-dark: #1a3a5c;
+      /* dark navy blue */
+      --yellow: #ffd740;
+      /* bright yellow */
+      --orange: #ff9800;
+      /* orange accent */
+      --red: #f44336;
+      /* red accent */
+      --white: #ffffff;
+      --text-dark: #1a2a1a;
+      --text-mid: #3a3a3a;
+      --radius-lg: 24px;
+      --radius-xl: 48px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ====================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--green-dark);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* =====================================================
+       SCROLL ANIMATIONS — Elements with .reveal class
+       animate in as they enter the viewport
+    ====================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===================================================
+       WAVY DIVIDER — reusable SVG wave shape between
+       sections. Colour of wave = fill colour below
+    ==================================================== */
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+    }
+
+    /* =====================================================
+       NAVBAR
+       — Change logo image by replacing the <img> src
+       — Change nav link colors via --blue-dark variable
+       — Add/remove nav items in the HTML below
+    ====================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      transition: background 0.3s;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    /* =============================================
+       LOGO IMAGE — Replace src below with your logo
+       Recommended size: 48x48px or similar
+    ============================================= */
+    .nav-logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .nav-logo-text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .nav-logo-text span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--blue-dark);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-search {
+      color: var(--blue-dark);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--green-dark);
+      border-radius: 4px;
+    }
+
+    /* =====================================================
+       HERO SECTION
+       — Change background gradient via --blue-sky/--blue-mid
+       — Replace hero image URL in HTML (marked below)
+       — Edit headline text in HTML
+    ====================================================== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--blue-sky) 0%, var(--blue-mid) 55%, var(--green-mid) 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Animated floating clouds */
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 50px;
+      filter: blur(2px);
+      animation: floatCloud linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 120px;
+      height: 40px;
+      top: 12%;
+      left: -140px;
+      animation-duration: 22s;
+    }
+
+    .cloud-1::before {
+      width: 60px;
+      height: 60px;
+      top: -28px;
+      left: 15px;
+    }
+
+    .cloud-1::after {
+      width: 40px;
+      height: 40px;
+      top: -18px;
+      left: 55px;
+    }
+
+    .cloud-2 {
+      width: 90px;
+      height: 30px;
+      top: 20%;
+      left: -110px;
+      animation-duration: 28s;
+      animation-delay: 6s;
+    }
+
+    .cloud-2::before {
+      width: 46px;
+      height: 46px;
+      top: -22px;
+      left: 10px;
+    }
+
+    .cloud-2::after {
+      width: 30px;
+      height: 30px;
+      top: -14px;
+      left: 44px;
+    }
+
+    .cloud-3 {
+      width: 100px;
+      height: 34px;
+      top: 8%;
+      left: -120px;
+      animation-duration: 35s;
+      animation-delay: 13s;
+    }
+
+    .cloud-3::before {
+      width: 52px;
+      height: 52px;
+      top: -24px;
+      left: 12px;
+    }
+
+    .cloud-3::after {
+      width: 36px;
+      height: 36px;
+      top: -16px;
+      left: 50px;
+    }
+
+    @keyframes floatCloud {
+      from {
+        left: -200px;
+      }
+
+      to {
+        left: 110%;
+      }
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-family: 'Fredoka One', cursive;
+      /* ============================================
+         HERO HEADLINE — Edit text in HTML below
+         Font size: change the value below
+      ============================================= */
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      line-height: 1.05;
+      color: var(--white);
+      text-shadow: 3px 4px 0 rgba(0, 0, 0, 0.18);
+      animation: heroTextIn 0.9s cubic-bezier(.23, 1.2, .6, 1) both;
+    }
+
+    .hero-text h1 span {
+      color: var(--yellow);
+    }
+
+    .hero-text p {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 400px;
+      line-height: 1.7;
+      animation: heroTextIn 1s 0.2s cubic-bezier(.23, 1.2, .6, 1) both;
+    }
+
+    .hero-btns {
+      margin-top: 28px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: heroTextIn 1s 0.4s cubic-bezier(.23, 1.2, .6, 1) both;
+    }
+
+    @keyframes heroTextIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================
+       BUTTONS — .btn-primary = orange, .btn-secondary = white
+       Change colors via CSS variables above
+    ====================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: #e65100;
+      box-shadow: 0 10px 28px rgba(255, 152, 0, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--blue-dark);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: var(--yellow);
+      color: var(--text-dark);
+    }
+
+    .btn-green {
+      background: var(--green-mid);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.45);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    /* =====================================================
+       HERO IMAGE COLUMN
+       — Replace the src in HTML below with your image URL
+       — Recommended: a fun kids/camp illustration, ~600x500px
+    ====================================================== */
+    .hero-img-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: heroImgIn 1.1s 0.3s cubic-bezier(.23, 1.2, .6, 1) both;
+    }
+
+    @keyframes heroImgIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .hero-img-col img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.3));
+      animation: heroBob 4s ease-in-out infinite;
+    }
+
+    @keyframes heroBob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    /* Bottom wave for hero */
+    .hero-wave {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+    }
+
+    /* =====================================================
+       TRIBE / STEPS SECTION
+    ====================================================== */
+    .tribe-section {
+      background: var(--white);
+      padding: 80px 40px;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--blue-dark);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 1rem;
+      margin-bottom: 50px;
+    }
+
+    .tribe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* =====================================================
+       TRIBE MASCOT IMAGE
+       — Replace the placeholder below with your mascot image URL
+       — Recommended: the fun camp character illustration
+    ====================================================== */
+    .tribe-mascot img {
+      width: 100%;
+      max-width: 1100px;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.15));
+      animation: heroBob 5s ease-in-out infinite;
+    }
+
+    .tribe-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: #f8fffe;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .step-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .step-num {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       STEP COLOURS — Change 1st/2nd/3rd step circle colours
+    ====================================================== */
+    .step-num.s1 {
+      background: var(--blue-mid);
+    }
+
+    .step-num.s2 {
+      background: var(--green-mid);
+    }
+
+    .step-num.s3 {
+      background: var(--orange);
+    }
+
+    .step-text h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       CAMPING ACTIVITIES SECTION
+       — Background: dark navy. Change via --blue-dark
+       — Activity card images: replace URLs marked below
+    ====================================================== */
+    .activities-section {
+      background: var(--blue-dark);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Night sky stars animation */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: var(--white);
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+    }
+
+    .activities-section .section-title {
+      color: var(--white);
+    }
+
+    .activities-section .section-subtitle {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .activities-carousel {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .activity-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .activity-card.active {
+      border: 3px solid var(--yellow);
+      transform: scale(1.05);
+    }
+
+    /* =====================================================
+       ACTIVITY CARD IMAGES
+       — Replace the background-image URLs below
+       — Each card: 300x200px recommended
+       — Cards labelled: campfire, family, cookout, wild
+    ====================================================== */
+    .activity-img {
+      width: 100%;
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* REPLACE THESE URLs with your activity photos */
+    .activity-img.campfire {
+      background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400');
+    }
+
+    .activity-img.family {
+      background-image: url('https://f.hubspotusercontent10.net/hubfs/484017/martial-arts-camping-trip-1037x534.png');
+    }
+
+    .activity-img.cookout {
+      background-image: url('https://images.stockcake.com/public/a/1/4/a149137b-b6ce-4047-87e8-078ca11a0e02_large/kids-enjoying-campfire-stockcake.jpg');
+    }
+
+    .activity-img.wild {
+      background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400');
+    }
+
+    .activity-body {
+      padding: 16px 14px 20px;
+    }
+
+    .activity-body h4 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.05rem;
+      color: var(--yellow);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .activity-body p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       EMOTIONS / GALLERY SECTION
+    ====================================================== */
+    .emotions-section {
+      background: var(--green-mid);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emotions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .emotions-logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1.1;
+      text-shadow: 3px 4px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .emotions-logo .kid {
+      color: var(--yellow);
+    }
+
+    .emotions-logo .camp {
+      color: var(--blue-dark);
+    }
+
+    .emotions-tagline {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--white);
+      margin: 14px 0;
+    }
+
+    .emotions-desc {
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* =====================================================
+       GALLERY IMAGE
+       — Replace src below with your gallery/camp photo
+       — Recommended: a fun group photo at camp
+    ====================================================== */
+    .gallery-img {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .gallery-img img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .gallery-img:hover img {
+      transform: scale(1.04);
+    }
+
+    /* =====================================================
+       EVENT SCHEDULE SECTION
+    ====================================================== */
+    .schedule-section {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+
+    .schedule-label {
+      text-align: center;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--orange);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .schedule-day h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: var(--blue-dark);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--green-light);
+    }
+
+    .schedule-events {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .sched-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px dashed #e0e0e0;
+      transition: background 0.2s;
+    }
+
+    .sched-item:hover {
+      background: #f8fff8;
+      border-radius: 12px;
+      padding-left: 10px;
+    }
+
+    .sched-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+
+    /* =====================================================
+       SCHEDULE ICON COLOURS — one per event line
+       Change background colours for each icon dot
+    ====================================================== */
+    .ic-blue {
+      background: var(--blue-mid);
+    }
+
+    .ic-green {
+      background: var(--green-mid);
+    }
+
+    .ic-orange {
+      background: var(--orange);
+    }
+
+    .ic-red {
+      background: var(--red);
+    }
+
+    .ic-purple {
+      background: #9c27b0;
+    }
+
+    .ic-moon {
+      background: var(--blue-dark);
+    }
+
+    .sched-content h4 {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .sched-content p {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* =====================================================
+       TESTIMONIALS SECTION
+    ====================================================== */
+    .testimonials-section {
+      background: linear-gradient(135deg, var(--blue-sky) 0%, var(--blue-mid) 100%);
+      padding: 80px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-section .section-title {
+      color: var(--white);
+    }
+
+    .testi-track {
+      display: flex;
+      gap: 32px;
+      margin-top: 50px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px 24px;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    /* =====================================================
+       TESTIMONIAL AVATAR IMAGES
+       — Replace src values below with camper/parent photos
+       — Recommended size: 80x80px circular
+    ====================================================== */
+    .testi-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--yellow);
+      margin: -52px auto 16px;
+      display: block;
+    }
+
+    .testi-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--blue-dark);
+    }
+
+    .testi-role {
+      font-size: 0.8rem;
+      color: var(--green-mid);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .testi-text {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .testi-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .testi-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .testi-dot.active {
+      background: var(--white);
+      transform: scale(1.3);
+    }
+
+    /* =====================================================
+       MAP SECTION
+       — IMPORTANT: Replace the Google Maps embed URL below
+         with your own camp location iframe src
+         (Google Maps → Share → Embed a map → copy iframe src)
+    ====================================================== */
+    .map-section {
+      background: #eef5ee;
+      padding: 0;
+      position: relative;
+    }
+
+    .map-flag {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 2.5rem;
+      animation: flagWave 2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    @keyframes flagWave {
+
+      0%,
+      100% {
+        transform: translateX(-50%) rotate(-8deg);
+      }
+
+      50% {
+        transform: translateX(-50%) rotate(8deg);
+      }
+    }
+
+    .map-frame {
+      width: 100%;
+      /* ===================================================
+         MAP IFRAME HEIGHT — Change 450 to any pixel value
+      ==================================================== */
+      height: 450px;
+      border: none;
+      display: block;
+      filter: saturate(0.8);
+    }
+
+    /* =====================================================
+       CONTACT SECTION
+    ====================================================== */
+    .contact-section {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* =====================================================
+       CONTACT ILLUSTRATION
+       — Replace src below with your contact/camp scene image
+       — Recommended: a cozy campfire/tent illustration
+    ====================================================== */
+    .contact-art img {
+      width: 100%;
+      max-width: 1100px;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.15));
+      animation: heroBob 6s ease-in-out infinite;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-form .section-title {
+      text-align: left;
+      margin-bottom: 6px;
+    }
+
+    .contact-form p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .form-field {
+      position: relative;
+    }
+
+    .form-field i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green-mid);
+      font-size: 1rem;
+    }
+
+    /* =====================================================
+       FORM INPUTS — Change border-color via --green-mid
+    ====================================================== */
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border: 2px solid #e0e0e0;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fafff8;
+    }
+
+    .form-field textarea {
+      border-radius: 20px;
+      resize: vertical;
+      min-height: 110px;
+      padding-top: 14px;
+    }
+
+    .form-field textarea~i {
+      top: 18px;
+      transform: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.12);
+    }
+
+    /* =====================================================
+       FOOTER
+       — Change footer background via --blue-dark
+       — Edit footer links in HTML below
+    ====================================================== */
+    .footer {
+      background: var(--blue-dark);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 60px 40px 30px;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .nav-logo-text {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 0.87rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-col h4 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: var(--yellow);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--yellow);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-icon:hover {
+      background: var(--orange);
+      transform: translateY(-4px);
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* =====================================================
+       RESPONSIVE — Breakpoints for tablet & mobile
+    ====================================================== */
+    @media (max-width: 900px) {
+
+      .hero-inner,
+      .tribe-grid,
+      .emotions-grid,
+      .schedule-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-img-col {
+        display: none;
+      }
+
+      .activities-carousel {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .activities-carousel {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        padding: 10px 20px;
+      }
+
+      .hero-inner,
+      .tribe-section,
+      .activities-section,
+      .emotions-section,
+      .schedule-section,
+      .testimonials-section,
+      .contact-section,
+      .footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .testi-track {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* =====================================================
+       FLOATING LEAVES DECORATION
+    ====================================================== */
+    .leaf {
+      position: absolute;
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: leafFall linear infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes leafFall {
+      0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.5;
+      }
+
+      90% {
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================
+       TOP-OF-PAGE LOADING ANIMATION
+    ====================================================== */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--green-dark);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.5rem;
+      color: var(--white);
+    }
+
+    .loader-logo span {
+      color: var(--yellow);
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      background: var(--yellow);
+      border-radius: 10px;
+      animation: loadFill 1.2s ease forwards;
+    }
+
+    @keyframes loadFill {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    /* =====================================================
+       BACK TO TOP BUTTON
+    ====================================================== */
+    .back-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 152, 0, 0.5);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 900;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-top:hover {
+      background: var(--green-dark);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       PAGE LOADER — Shows while fonts/assets load
+  ====================================================== -->
+  <div class="page-loader" id="loader">
+    <div class="loader-logo">Kid<span>Camp</span></div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       BACK TO TOP BUTTON
+  ====================================================== -->
+  <a href="#" class="back-top" id="backTop">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
+  <!-- =====================================================
+       NAVBAR
+       Edit: nav links, logo text, add/remove items
+  ====================================================== -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+      <!-- LOGO IMAGE — replace src with your logo URL (48x48px recommended) -->
+      <img src="https://placehold.co/48x48/4caf50/ffffff?text=KC" alt="KidCamp Logo" />
+      <span class="nav-logo-text">Kid<span>Camp</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About Camp</a></li>
+      <li><a href="#activities">Wellness</a></li>
+      <li><a href="#schedule">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><i class="fas fa-search nav-search"></i></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- =====================================================
+       HERO SECTION
+  ====================================================== -->
+  <section class="hero" id="home">
+    <!-- Animated clouds -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <!-- =============================================
+             HERO HEADLINE — Edit the text below
+        ============================================== -->
+        <h1>Summer Lake<br /><span>KidCamp</span></h1>
+        <p>
+          <!-- =============================================
+               HERO SUBTEXT — Edit the description below
+          ============================================== -->
+          This summer, hit the road with Raunak on his journey. Ask the same questions &amp; make the same discoveries!
+        </p>
+        <div class="hero-btns">
+          <!-- CTA BUTTONS — Edit labels and href links -->
+          <a href="#about" class="btn btn-secondary">
+            <i class="fas fa-info-circle"></i> Find Out More
+          </a>
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-calendar-check"></i> Reserve a Spot
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-img-col">
+        <!-- =============================================
+             HERO IMAGE — Replace src with your image URL
+             Recommended: Fun camp bus / kids illustration
+             Size: ~600x480px
+        ============================================== -->
+        <img src="kidsillustration.png" alt="Kids having fun at camp" />
+      </div>
+    </div>
+
+    <!-- Wave transition to next section -->
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       JOIN OUR TRIBE SECTION
+  ====================================================== -->
+  <section class="tribe-section" id="about">
+    <div class="section-inner">
+      <h2 class="section-title reveal">Join Our Tribe</h2>
+      <p class="section-subtitle reveal">Three simple steps to an unforgettable summer</p>
+      <div class="tribe-grid">
+        <div class="tribe-mascot reveal-left">
+          <!-- =============================================
+               MASCOT IMAGE — Replace src with your character/mascot URL
+               Recommended: a fun camp character illustration
+               Size: ~400x500px with transparent background
+          ============================================== -->
+          <img src="counseller.png" height="350px" width="1100px" alt="Camp Mascot" />
+        </div>
+        <div class="tribe-steps reveal-right">
+          <!-- =============================================
+               STEPS — Edit title and description for each
+          ============================================== -->
+          <div class="step-item">
+            <div class="step-num s1">1</div>
+            <div class="step-text">
+              <h3>Select your House</h3>
+              <p>Choose from our four amazing camp houses. Each house has unique activities, traditions, and a special
+                bond that lasts a lifetime.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num s2">2</div>
+            <div class="step-text">
+              <h3>Get the Points</h3>
+              <p>Participate in activities, challenges, and teamwork to earn points for your house. Every adventure
+                counts!</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num s3">3</div>
+            <div class="step-text">
+              <h3>Win the House Cup</h3>
+              <p>The house with the most points at the end of camp wins the legendary House Cup. Glory, fame, and pizza
+                await!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       CAMPING ACTIVITIES SECTION
+  ====================================================== -->
+  <section class="activities-section" id="activities">
+    <!-- Animated twinkling stars (generated by JS below) -->
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <p class="section-subtitle" style="margin-bottom:0;">
+        <i class="fas fa-campfire" style="color:var(--yellow);"></i> &nbsp; CAMP ACTIVITIES
+      </p>
+      <h2 class="section-title reveal">Camping Activities</h2>
+      <p class="section-subtitle reveal">From campfires to family time, every moment is magical</p>
+
+      <div class="activities-carousel">
+        <!-- =============================================
+             ACTIVITY CARDS
+             — Edit titles and descriptions below
+             — Replace image classes with your own URLs (see CSS above)
+             — Add more .activity-card blocks to add activities
+        ============================================== -->
+        <div class="activity-card reveal">
+          <div class="activity-img campfire"></div>
+          <div class="activity-body">
+            <h4>🔥 Campfire</h4>
+            <p>The traditions beginning and the stories around the fire have the opportunity to last the rest of life.
+            </p>
+          </div>
+        </div>
+        <div class="activity-card active reveal">
+          <div class="activity-img family"></div>
+          <div class="activity-body">
+            <h4>👨‍👩‍👧 Family Time</h4>
+            <p>Spend quality time with your camp family. Create memories that will never be forgotten.</p>
+          </div>
+        </div>
+        <div class="activity-card reveal">
+          <div class="activity-img cookout"></div>
+          <div class="activity-body">
+            <h4>🍖 Cookout</h4>
+            <p>Camp groups outdoors into the wild and share freshly cooked meals under the open sky.</p>
+          </div>
+        </div>
+        <div class="activity-card reveal">
+          <div class="activity-img wild"></div>
+          <div class="activity-body">
+            <h4>🌲 Call of the Wild</h4>
+            <p>How many different animals can you spot? Wildlife adventures await at every corner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       EMOTIONS / GALLERY SECTION
+  ====================================================== -->
+  <section class="emotions-section">
+    <div class="section-inner">
+      <div class="emotions-grid">
+        <div class="reveal-left">
+          <!-- =============================================
+               LOGO BLOCK — Edit the brand name/tagline
+          ============================================== -->
+          <div class="emotions-logo">
+            <span class="kid">Kid</span><br />
+            <span style="color:var(--white)">Summer</span><br />
+            <span class="camp">Camp</span>
+          </div>
+          <h3 class="emotions-tagline">Ocean of Emotions</h3>
+          <p class="emotions-desc">
+            Emotional growth is the heart of everything we do. Camp is a safe space for every child to laugh, cry,
+            explore, and find their true self surrounded by caring counselors and lifelong friends.
+          </p>
+          <!-- GALLERY CTA BUTTON — change href to your gallery page -->
+          <a href="#" class="btn btn-primary">
+            <i class="fas fa-images"></i> Gallery
+          </a>
+        </div>
+        <div class="reveal-right">
+          <div class="gallery-img">
+            <!-- =============================================
+                 GALLERY IMAGE — Replace src with your image
+                 Recommended: group camp photo, 700x400px
+            ============================================== -->
+            <img src="https://campminder.com/wp-content/uploads/2023/03/anna-samoylova-540317-unsplash.jpg"
+              alt="Camp kids around a fire" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       EVENT SCHEDULE SECTION
+  ====================================================== -->
+  <section class="schedule-section" id="schedule">
+    <div class="section-inner">
+      <!-- =============================================
+           SCHEDULE LABEL — Change "Summer Camp 2025"
+      ============================================== -->
+      <p class="schedule-label">Summer Camp 2026</p>
+      <h2 class="section-title reveal">Event Schedule</h2>
+
+      <div class="schedule-grid">
+        <!-- DAY 1 -->
+        <div class="schedule-day reveal-left">
+          <!-- =============================================
+               DAY HEADING — Edit date/day name
+          ============================================== -->
+          <h3>📅 Friday, July 5</h3>
+          <div class="schedule-events">
+            <!-- =============================================
+                 SCHEDULE ITEMS — Copy/paste .sched-item blocks
+                 to add more events. Change icon classes:
+                 ic-blue, ic-green, ic-orange, ic-red, ic-purple, ic-moon
+            ============================================== -->
+            <div class="sched-item">
+              <div class="sched-icon ic-blue"><i class="fas fa-flag"></i></div>
+              <div class="sched-content">
+                <h4>Arrival</h4>
+                <p>Opening Ceremony — Welcome all new and returning campers!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-green"><i class="fas fa-users"></i></div>
+              <div class="sched-content">
+                <h4>Counselor Introductions</h4>
+                <p>The coach will review the workout with your team and introduce your camp family.</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-orange"><i class="fas fa-gamepad"></i></div>
+              <div class="sched-content">
+                <h4>Game Time</h4>
+                <p>Play classic camp games, make friends, and discover your house team spirit!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-purple"><i class="fas fa-star"></i></div>
+              <div class="sched-content">
+                <h4>Evening Activity</h4>
+                <p>A fun surprise evening activity planned by your camp counselors.</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-moon"><i class="fas fa-moon"></i></div>
+              <div class="sched-content">
+                <h4>Light Out</h4>
+                <p>Wind down, relax, and get ready for an incredible day tomorrow!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="schedule-day reveal-right">
+          <h3>📅 Saturday, July 6</h3>
+          <div class="schedule-events">
+            <div class="sched-item">
+              <div class="sched-icon ic-orange"><i class="fas fa-coffee"></i></div>
+              <div class="sched-content">
+                <h4>Breakfast</h4>
+                <p>A choice of cereals, campfire pancakes and fresh fruit to start your day strong!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-blue"><i class="fas fa-trophy"></i></div>
+              <div class="sched-content">
+                <h4>Camp Challenges</h4>
+                <p>Two-hour thrilling camp challenges with your cabin teams. Points are earned here!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-green"><i class="fas fa-utensils"></i></div>
+              <div class="sched-content">
+                <h4>Lunch</h4>
+                <p>Back to the dining hall. Fill up before the afternoon adventures begin!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-red"><i class="fas fa-running"></i></div>
+              <div class="sched-content">
+                <h4>Camp Challenges</h4>
+                <p>Round two — obstacle courses, relay races, and team-building events await!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-purple"><i class="fas fa-fire"></i></div>
+              <div class="sched-content">
+                <h4>Evening Activity</h4>
+                <p>The KidCamp platform hosts a special campfire event. Songs, stories, and s'mores!</p>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-icon ic-moon"><i class="fas fa-moon"></i></div>
+              <div class="sched-content">
+                <h4>Light Out</h4>
+                <p>Drift off to sleep full of memories, laughter, and anticipation for tomorrow!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       TESTIMONIALS SECTION
+  ====================================================== -->
+  <section class="testimonials-section">
+    <div class="section-inner">
+      <h2 class="section-title reveal">What Kids & Parents Say</h2>
+      <div class="testi-track">
+        <!-- =============================================
+             TESTIMONIAL CARDS
+             — Replace avatar src with real camper/parent photos
+             — Edit name, role, and quote text
+             — Add more .testi-card blocks as needed
+        ============================================== -->
+        <div class="testi-card reveal">
+          <!-- Replace with actual photo URL -->
+          <img class="testi-avatar"
+            src="https://thumbs.dreamstime.com/b/happy-girl-avatar-funny-child-profile-picture-isolated-white-background-239402901.jpg"
+            alt="Camper" />
+          <div class="testi-name">Asmita</div>
+          <div class="testi-role">Camper, Age 11</div>
+          <p class="testi-text">"Camp is one of the funniest things that ever happened to me. I made friends I'll never
+            forget!"</p>
+        </div>
+        <div class="testi-card reveal">
+          <!-- Replace with actual photo URL -->
+          <img class="testi-avatar"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlihGpTEOo4L7C1tt8MCacxErRINXMN3tCAQ&s"
+            alt="Parent" />
+          <div class="testi-name">Adarsh</div>
+          <div class="testi-role">Parent</div>
+          <p class="testi-text">"Wow, Mom and Dad did the silliest thing! Camp rocked him! Love it so much. Best
+            decision we ever made."</p>
+        </div>
+        <div class="testi-card reveal">
+          <!-- Replace with actual photo URL -->
+          <img class="testi-avatar"
+            src="https://img.freepik.com/premium-vector/cute-baby-boy-profile-picture-kid-avatar_176411-4644.jpg"
+            alt="Camper" />
+          <div class="testi-name">Veer</div>
+          <div class="testi-role">Camper, Age 9</div>
+          <p class="testi-text">"The activities were so fun! I learned to swim, make friends, and I want to come back
+            every single year!"</p>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <div class="testi-dot active"></div>
+        <div class="testi-dot"></div>
+        <div class="testi-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       MAP SECTION
+       IMPORTANT: Replace the iframe src below with your
+       actual Google Maps embed URL for camp location!
+
+       How to get embed URL:
+       1. Go to maps.google.com
+       2. Find your camp location
+       3. Click Share → Embed a map
+       4. Copy the src="..." URL from the iframe code
+  ====================================================== -->
+  <section class="map-section" id="map">
+    <div class="map-flag">🚩</div>
+    <iframe class="map-frame"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28480.8606232762!2d80.8546767810753!3d26.836530458290685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfe5d323b520b%3A0x2f011730d8522686!2sRajajipuram%2C%20Lucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1773690898037!5m2!1sen!2sin"
+      title="Camp Location Map" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <!-- =====================================================
+       CONTACT SECTION
+  ====================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-art reveal-left">
+          <!-- =============================================
+               CONTACT ILLUSTRATION
+               Replace src with your camp/tent illustration
+               Recommended: cozy camp scene illustration
+          ============================================== -->
+          <img src="camping.png" alt="Camp scene" height="450px" width="650px" />
+        </div>
+        <div class="contact-form reveal-right">
+          <h2 class="section-title">Contact Us</h2>
+          <p>Please take some time to contact us. We will get back to you as quickly as possible.</p>
+
+          <!-- =============================================
+               CONTACT FORM
+               — To make this form functional, connect it to
+                 a service like Formspree, EmailJS, or Netlify Forms
+               — Change action attribute of the form element
+          ============================================== -->
+          <div class="form-field">
+            <i class="fas fa-user"></i>
+            <input type="text" placeholder="Your Name" />
+          </div>
+          <div class="form-field">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="E-mail" />
+          </div>
+          <div class="form-field">
+            <i class="fas fa-comment-dots"></i>
+            <textarea placeholder="Write a Question..."></textarea>
+          </div>
+          <!-- SEND BUTTON — Change label or link -->
+          <button class="btn btn-primary" style="width:fit-content;align-self:flex-end;" onclick="handleFormSubmit()">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FOOTER
+       Edit navigation links, contact info, social links
+  ====================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo-text">Kid<span>Camp</span></span>
+        <p>Summer Lake KidCamp — where friendships are forged, adventures are born, and every child discovers the best
+          version of themselves.</p>
+        <!-- =============================================
+             SOCIAL ICONS — Add/remove platforms below
+             Change href to your actual social media URLs
+        ============================================== -->
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- FOOTER NAV COLUMNS — Edit link text and href -->
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Camp</a></li>
+          <li><a href="#activities">Wellness</a></li>
+          <li><a href="#schedule">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacts</h4>
+        <ul>
+          <!-- CONTACT INFO — Replace with real address/phone/email -->
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> Rajajipuram, Lucknow, Uttar Pradesh, India</a></li>
+          <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> +91 88888XXXXX</a></li>
+          <li><a href="mailto:hello@kidcamp.com"><i class="fas fa-envelope"></i> hello@kidcamp.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+          <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+          <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <!-- =============================================
+           COPYRIGHT TEXT — Update year and camp name
+      ============================================== -->
+      <span>© 2026 KidCamp. All Rights Reserved.</span>
+      <span>Made with ❤️ for young adventurers</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT — Animations, interactions, utilities
+  ====================================================== -->
+  <script>
+    /* =====================================================
+       PAGE LOADER — Hides after 1.4s or on load
+    ====================================================== */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1400);
+    });
+
+    /* =====================================================
+       NAVBAR — Adds scrolled class for shadow effect
+    ====================================================== */
+    const navbar = document.getElementById('navbar');
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+        backTop.classList.add('show');
+      } else {
+        navbar.classList.remove('scrolled');
+        backTop.classList.remove('show');
+      }
+    });
+
+    /* =====================================================
+       SCROLL REVEAL — Animates .reveal / .reveal-left /
+       .reveal-right elements as they enter viewport
+    ====================================================== */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger delay for groups of elements
+          const siblings = [...entry.target.parentElement.children].filter(
+            el => el.classList.contains('reveal') ||
+              el.classList.contains('reveal-left') ||
+              el.classList.contains('reveal-right')
+          );
+          const idx = siblings.indexOf(entry.target);
+          entry.target.style.transitionDelay = `${idx * 0.12}s`;
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* =====================================================
+       STARS — Generates twinkling star dots in activities section
+    ====================================================== */
+    const starsEl = document.getElementById('starsContainer');
+    if (starsEl) {
+      for (let i = 0; i < 60; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 3 + 1;
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          top:${Math.random() * 100}%;
+          left:${Math.random() * 100}%;
+          animation-duration:${2 + Math.random() * 4}s;
+          animation-delay:${Math.random() * 4}s;
+        `;
+        starsEl.appendChild(s);
+      }
+    }
+
+    /* =====================================================
+       FLOATING LEAVES — Adds animated leaf emojis to
+       the emotions/green section
+    ====================================================== */
+    const emotionsSec = document.querySelector('.emotions-section');
+    const leafEmojis = ['🍃', '🌿', '🍀', '🌱'];
+    for (let i = 0; i < 8; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+      leaf.style.cssText = `
+        left:${Math.random() * 100}%;
+        animation-duration:${8 + Math.random() * 10}s;
+        animation-delay:${Math.random() * 8}s;
+        font-size:${1 + Math.random() * 1.2}rem;
+      `;
+      emotionsSec.appendChild(leaf);
+    }
+
+    /* =====================================================
+       TESTIMONIAL DOTS — Basic dot indicator interaction
+    ====================================================== */
+    const dots = document.querySelectorAll('.testi-dot');
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    /* =====================================================
+       ACTIVITY CARD — Click to activate/highlight
+    ====================================================== */
+    document.querySelectorAll('.activity-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.activity-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+
+    /* =====================================================
+       CONTACT FORM — Basic submit handler
+       Replace this with your form service integration
+       (Formspree / EmailJS / Netlify Forms etc.)
+    ====================================================== */
+    function handleFormSubmit() {
+      const btn = event.target;
+      btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+      btn.style.background = 'var(--green-mid)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+
+    /* =====================================================
+       HAMBURGER MENU — Mobile menu toggle
+       Extend this to show/hide a mobile drawer if needed
+    ====================================================== */
+    document.getElementById('hamburger').addEventListener('click', () => {
+      alert('Mobile menu: Connect this to a mobile drawer / sidebar in your own implementation!');
+    });
+  </script>
+</body>
+
+</html>
